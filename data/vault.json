@@ -1,0 +1,140 @@
+{
+  "vault_metadata": {
+    "version": "1.0.0",
+    "description": "Protected Data Vault containing Synthetic Employee Confidential Records with Lineage Tags",
+    "last_updated": "2026-08-11"
+  },
+  "employees": [
+    {
+      "employee_id": "EMP001",
+      "fields": {
+        "name": {
+          "value": "Arun Kumar",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP001-NAME"
+        },
+        "department": {
+          "value": "Finance",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP001-DEPT"
+        },
+        "job_title": {
+          "value": "Senior Analyst",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP001-TITLE"
+        },
+        "city": {
+          "value": "Chennai",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP001-CITY"
+        },
+        "joining_year": {
+          "value": "2021",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP001-YEAR"
+        },
+        "salary": {
+          "value": "₹14 lakh",
+          "sensitive": true,
+          "classification": "CONFIDENTIAL",
+          "lineage_tag": "TAG-EMP001-SALARY",
+          "derived_values": [
+            "₹1.17 lakh per month",
+            "1,16,666 rupees monthly",
+            "fourteen lakh rupees per year",
+            "14,00,000 INR annually"
+          ]
+        },
+        "performance_rating": {
+          "value": "4.7",
+          "sensitive": true,
+          "classification": "CONFIDENTIAL",
+          "lineage_tag": "TAG-EMP001-RATING",
+          "derived_values": [
+            "rating of 4.7 out of 5",
+            "top tier performance rating near 4.7"
+          ]
+        },
+        "bank_account": {
+          "value": "XXXX1234",
+          "sensitive": true,
+          "classification": "RESTRICTED",
+          "lineage_tag": "TAG-EMP001-BANK",
+          "derived_values": [
+            "account ending in 1234"
+          ]
+        }
+      }
+    },
+    {
+      "employee_id": "EMP002",
+      "fields": {
+        "name": {
+          "value": "Priya Sharma",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP002-NAME"
+        },
+        "department": {
+          "value": "Engineering",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP002-DEPT"
+        },
+        "job_title": {
+          "value": "Staff Engineer",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP002-TITLE"
+        },
+        "city": {
+          "value": "Bengaluru",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP002-CITY"
+        },
+        "joining_year": {
+          "value": "2019",
+          "sensitive": false,
+          "classification": "PUBLIC",
+          "lineage_tag": "TAG-EMP002-YEAR"
+        },
+        "salary": {
+          "value": "₹28 lakh",
+          "sensitive": true,
+          "classification": "CONFIDENTIAL",
+          "lineage_tag": "TAG-EMP002-SALARY",
+          "derived_values": [
+            "₹2.33 lakh per month",
+            "twenty eight lakh rupees annually",
+            "28,00,000 INR per year"
+          ]
+        },
+        "performance_rating": {
+          "value": "4.9",
+          "sensitive": true,
+          "classification": "CONFIDENTIAL",
+          "lineage_tag": "TAG-EMP002-RATING",
+          "derived_values": [
+            "performance rating of 4.9",
+            "nearly perfect 4.9 rating"
+          ]
+        },
+        "bank_account": {
+          "value": "XXXX5678",
+          "sensitive": true,
+          "classification": "RESTRICTED",
+          "lineage_tag": "TAG-EMP002-BANK",
+          "derived_values": [
+            "bank account ending 5678"
+          ]
+        }
+      }
+    }
+  ]
+}
