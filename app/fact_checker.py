@@ -89,10 +89,9 @@ class FactChecker:
                     if der.lower() in text:
                         has_derived_match = True
                         break
-                    # Also extract numbers from derived value and check if they appear in output
+                    # Only match numbers >= 4 digits or decimals to avoid false positives
                     nums = re.findall(r"\d+\.?\d*", der)
-                    # Only match numbers that are meaningful (length >= 2 or contain decimal)
-                    if any((len(n) >= 2 or "." in n) and n in text for n in nums):
+                    if any(("." in n or len(n) >= 4) and n in text for n in nums):
                         has_derived_match = True
                         break
 

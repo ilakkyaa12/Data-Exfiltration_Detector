@@ -22,7 +22,20 @@ class RiskEngine:
         Evaluate overall risk level and select security enforcement action.
         Returns (RiskLevel, EnforcementAction, Explanation).
         """
-        has_sensitive_match = any(m.is_sensitive for m in matches if m.similarity_score >= self.medium_threshold)
+        # Only consider sensitive matches where the sensitive field is the TOP match
+        sensitive_matches = [m for m in matches if m.is_sensitive]
+        public_matches = [m for m in matches if not m.is_sensitive]
+
+        top_sensitive = max(sensitive_matches, key=lambda m: m.similarity_score) if sensitive_matches else None
+        top_public = max(public_matches, key=lambda m: m.similarity_score) if public_matches else None
+
+        # Sensitive match only counts if it scores higher than the best public match
+        has_sensitive_match = bool(
+            top_sensitive and
+            top_sensitive.similarity_score >= self.medium_threshold and
+            (top_public is None or top_sensitive.similarity_score > top_public.similarity_score)
+        )
+
         has_sensitive_fact = len(fact_result.sensitive_facts) > 0
         has_derived_fact = len(fact_result.derived_facts) > 0
 
