@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: data-exfiltration-detector
+    runtime: python
+    buildCommand: "pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt"
+    startCommand: "streamlit run ui/streamlit_app.py --server.port $PORT --server.address 0.0.0.0"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
